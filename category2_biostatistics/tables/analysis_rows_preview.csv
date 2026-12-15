@@ -1,0 +1,21 @@
+Gene,cdr3_len,high,MHC class,species_group,seq_group,Score
+TRB,17,1,MHCI,CMV,sanger,3
+TRA,13,1,MHCI,Other,other,3
+TRB,15,1,MHCI,HCV,rna-seq,3
+TRB,13,1,MHCI,CMV,rna-seq,3
+TRA,13,1,MHCI,CMV,rna-seq,3
+TRB,13,1,MHCI,InfluenzaA,other,3
+TRA,14,1,MHCI,CMV,rna-seq,3
+TRB,16,1,MHCI,HCV,rna-seq,3
+TRB,14,1,MHCII,Other,other,3
+TRB,14,1,MHCI,CMV,rna-seq,3
+TRB,12,1,MHCI,EBV,sanger,3
+TRB,13,1,MHCI,Other,other,3
+TRB,14,1,MHCI,EBV,sanger,3
+TRA,16,1,MHCI,CMV,rna-seq,3
+TRA,12,1,MHCI,CMV,rna-seq,3
+TRB,14,1,MHCI,HCV,rna-seq,3
+TRA,19,1,MHCI,CMV,rna-seq,3
+TRA,12,1,MHCI,InfluenzaA,other,3
+TRB,16,1,MHCII,Other,other,3
+TRA,13,1,MHCI,CMV,rna-seq,3

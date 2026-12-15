@@ -1,0 +1,11 @@
+# CISC3017 Category 1 Machine Learning Project — Verified Dependencies (Python 3.12)
+pandas==3.1.2
+numpy==2.5.1
+scipy==1.18.0
+scikit-learn==1.9.0
+lightgbm==4.7.0
+matplotlib==3.11.1
+seaborn==0.13.2
+openpyxl==3.1.5
+statsmodels==0.15.0
+python-docx==1.2.0

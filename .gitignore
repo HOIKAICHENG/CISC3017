@@ -1,0 +1,23 @@
+# Local video/lab tutorial extraction & HTML manual (excluded from GitHub upload)
+extract/
+tutorial/
+Video/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
