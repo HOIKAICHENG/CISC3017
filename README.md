@@ -1,2 +1,2 @@
 # CISC3017
-Bioinformatics
+Bioinformatics project
