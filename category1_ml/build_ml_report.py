@@ -169,8 +169,8 @@ def add_cover_page(doc: Document) -> None:
     add_centered_line("Due: ", "Tuesday 15 December 2026", space_after=18)
     add_centered_line("Student 1: ", "HOI KAI CHENG", space_after=12)
     add_centered_line("Student No.: ", "UC325381", space_after=18)
-    add_centered_line("Student 2: ", "[Partner Full Name]", space_after=12)
-    add_centered_line("Student No.: ", "[Partner Student No.]", space_after=18)
+    add_centered_line("Student 2: ", "LAM CHENG IO", space_after=12)
+    add_centered_line("Student No.: ", "UC325523", space_after=18)
     add_centered_line("Code Repository: ", "https://github.com/HOIKAICHENG/CISC3017", space_after=12)
 
     doc.add_page_break()
@@ -684,10 +684,11 @@ def main() -> None:
                 "& distribution shift quantification, Lecture 07 benchmark integration, and GitHub reproducibility packaging.",
             ],
             [
-                "Member 2 ([Partner Full Name] / [Student No.])",
-                "Step 3 bioinformatics feature engineering (CDR3 physicochemical/core loop descriptors, V/J family & "
-                "MHC interaction features, multi-scale k-mer TF-IDF), validation-only LightGBM/LogReg/MLP/Ensemble "
-                "tuning, ablation & novel-CDR3 sensitivity validation, 300-DPI visualization, and discussion/report writing.",
+                "LAM CHENG IO (UC325523)",
+                "Step 3 bioinformatics & clinical feature engineering (CDR3 physicochemical/core loop descriptors, V/J family & "
+                "MHC interaction features, multi-scale k-mer TF-IDF, clinical/morphometric ratios), validation-only "
+                "LightGBM/LogReg/MLP/Ensemble tuning, ablation & novel-CDR3/cross-ROI validation, 300-DPI visualization, "
+                "and discussion/report writing.",
             ],
         ],
     )

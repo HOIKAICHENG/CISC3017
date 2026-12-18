@@ -2,6 +2,13 @@
 
 **Category 1: Machine Learning Project** — featuring (1) a full three-stage cross-dataset TCR antigen specificity ML pipeline and (2) complete Lecture 07 / Exercise 5 multi-dataset clinical benchmark reproduction & improvement (`Lung Cancer`, `Kidney Disease`, `Early Gastric Cancer`), accompanied by exploratory data profiling utilities.
 
+## Group Members & Contribution Statement
+
+| Student Name | Student No. | Primary Responsibilities |
+| :--- | :---: | :--- |
+| **HOI KAI CHENG** | `UC325381` | Dataset audit & anti-leakage deduplication (fixing Pandas `NaN` key propagation), Step 1 baseline reproduction (data cleaning, encoding, stratified split, LR/RF baselines), Step 2 cross-dataset transfer & distribution shift quantification, Lecture 07 benchmark integration, and GitHub reproducibility packaging. |
+| **LAM CHENG IO** | `UC325523` | Step 3 bioinformatics & clinical feature engineering (CDR3 physicochemical/core loop descriptors, V/J gene family & MHC interactions, multi-scale k-mer TF-IDF, clinical/morphometric ratios), imbalance-aware class weighting & validation-only hyperparameter tuning (LightGBM / LogReg / MLP / Ensemble), ablation & strict novel-CDR3 / cross-ROI validation, 6 high-resolution 300-DPI figures, and report writing/review. |
+
 ---
 
 ## Repository Structure
