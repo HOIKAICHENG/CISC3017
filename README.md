@@ -1,6 +1,6 @@
 # CISC3017 Bioinformatics — Final Project (2026)
 
-University of Macau · **Category 1: Machine Learning Project** — featuring (1) a full three-stage cross-dataset TCR antigen specificity ML pipeline and (2) complete Lecture 07 / Exercise 5 multi-dataset clinical benchmark reproduction & improvement (`Lung Cancer`, `Kidney Disease`, `Early Gastric Cancer`), accompanied by exploratory data profiling utilities.
+**Category 1: Machine Learning Project** — featuring (1) a full three-stage cross-dataset TCR antigen specificity ML pipeline and (2) complete Lecture 07 / Exercise 5 multi-dataset clinical benchmark reproduction & improvement (`Lung Cancer`, `Kidney Disease`, `Early Gastric Cancer`), accompanied by exploratory data profiling utilities.
 
 ---
 
