@@ -18,6 +18,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_PATH = ROOT / "ml_results.json"
+L7_RESULTS_PATH = ROOT / "lecture07_results.json"
 FIG_DIR = ROOT / "figures"
 REPORT_DIR = ROOT / "reports"
 REPORT_DIR.mkdir(exist_ok=True)
@@ -451,6 +452,91 @@ def main() -> None:
         "(B) Per-class F1 gains highlighting substantial improvements on minority classes.",
     )
 
+    # 4.2 Extension: Lecture 07 / Exercise 5 Clinical Benchmark Reproduction & Improvement
+    if L7_RESULTS_PATH.exists():
+        L7 = json.loads(L7_RESULTS_PATH.read_text(encoding="utf-8"))
+        lc = L7["lung_cancer"]
+        kd = L7["kidney_disease"]
+        eg = L7["early_gastric_cancer"]
+
+        add_heading(doc, "4.2 Lecture 07 / Exercise 5 Structured Clinical Benchmark Reproduction & Improvement", 2)
+        add_para(
+            doc,
+            "To directly connect our Category 1 Python pipeline with the Lecture 07 / Exercise 5 structured-data tutorials "
+            "(originally demonstrated with Weka J48, RapidMiner, and Orange), we additionally reproduced and systematically "
+            "improved all three in-class clinical datasets under SEED = 42 (`category1_ml/lecture07_pipeline.py`), while "
+            "auditing and eliminating dataset-specific leakage traps:"
+        )
+        add_table(
+            doc,
+            ["Lecture 07 Clinical Dataset", "Validation & Anti-Leakage Protocol", "Ex5 DT Baseline (Acc / F1 / AUC)", "Improved Ensemble (Acc / F1 / AUC)", "Macro-F1 / AUC Gain"],
+            [
+                [
+                    f"Lung Cancer (n={lc['n_samples']}, Binary)",
+                    "10-fold Stratified CV (ID dropped)",
+                    f"{fmt4(lc['models']['Ex5_DT_Full']['accuracy'])} / {fmt4(lc['models']['Ex5_DT_Full']['macro_f1'])} / {fmt4(lc['models']['Ex5_DT_Full']['roc_auc'])}",
+                    f"{fmt4(lc['models']['Improved_Ensemble']['accuracy'])} / {fmt4(lc['models']['Improved_Ensemble']['macro_f1'])} / {fmt4(lc['models']['Improved_Ensemble']['roc_auc'])}",
+                    f"{lc['models']['Improved_Ensemble']['macro_f1'] - lc['models']['Ex5_DT_Full']['macro_f1']:+.4f} / {lc['models']['Improved_Ensemble']['roc_auc'] - lc['models']['Ex5_DT_Full']['roc_auc']:+.4f}",
+                ],
+                [
+                    f"Kidney Disease (n={kd['n_samples_4class']}, 4-Class)",
+                    "5-fold Clean CV (Disease_ID dropped; no pre-split SMOTE)",
+                    f"{fmt4(kd['models_4class']['Ex5_DT_Baseline']['accuracy'])} / {fmt4(kd['models_4class']['Ex5_DT_Baseline']['macro_f1'])} / {fmt4(kd['models_4class']['Ex5_DT_Baseline']['roc_auc'])}",
+                    f"{fmt4(kd['models_4class']['Improved_Ensemble']['accuracy'])} / {fmt4(kd['models_4class']['Improved_Ensemble']['macro_f1'])} / {fmt4(kd['models_4class']['Improved_Ensemble']['roc_auc'])}",
+                    f"{kd['models_4class']['Improved_Ensemble']['macro_f1'] - kd['models_4class']['Ex5_DT_Baseline']['macro_f1']:+.4f} / {kd['models_4class']['Improved_Ensemble']['roc_auc'] - kd['models_4class']['Ex5_DT_Baseline']['roc_auc']:+.4f}",
+                ],
+                [
+                    f"Kidney Binary MN vs IgAN (n={kd['n_samples_raw']})",
+                    "5-fold Clean CV (in-fold class weights)",
+                    f"{fmt4(kd['models_binary_mn_vs_igan']['Ex5_DT_Baseline']['accuracy'])} / {fmt4(kd['models_binary_mn_vs_igan']['Ex5_DT_Baseline']['macro_f1'])} / {fmt4(kd['models_binary_mn_vs_igan']['Ex5_DT_Baseline']['roc_auc'])}",
+                    f"{fmt4(kd['models_binary_mn_vs_igan']['Improved_Ensemble']['accuracy'])} / {fmt4(kd['models_binary_mn_vs_igan']['Improved_Ensemble']['macro_f1'])} / {fmt4(kd['models_binary_mn_vs_igan']['Improved_Ensemble']['roc_auc'])}",
+                    f"{kd['models_binary_mn_vs_igan']['Improved_Ensemble']['macro_f1'] - kd['models_binary_mn_vs_igan']['Ex5_DT_Baseline']['macro_f1']:+.4f} / {kd['models_binary_mn_vs_igan']['Improved_Ensemble']['roc_auc'] - kd['models_binary_mn_vs_igan']['Ex5_DT_Baseline']['roc_auc']:+.4f}",
+                ],
+                [
+                    f"Early Gastric Cancer (n={eg['n_samples']:,}, {eg['n_rois']} ROIs)",
+                    "5-fold Cross-ROI Group CV (spatial X/Y coords dropped)",
+                    f"{fmt4(eg['models_cross_roi']['Ex5_DT_Baseline']['accuracy'])} / {fmt4(eg['models_cross_roi']['Ex5_DT_Baseline']['macro_f1'])} / {fmt4(eg['models_cross_roi']['Ex5_DT_Baseline']['roc_auc'])}",
+                    f"{fmt4(eg['models_cross_roi']['Improved_Ensemble']['accuracy'])} / {fmt4(eg['models_cross_roi']['Improved_Ensemble']['macro_f1'])} / {fmt4(eg['models_cross_roi']['Improved_Ensemble']['roc_auc'])}",
+                    f"{eg['models_cross_roi']['Improved_Ensemble']['macro_f1'] - eg['models_cross_roi']['Ex5_DT_Baseline']['macro_f1']:+.4f} / {eg['models_cross_roi']['Improved_Ensemble']['roc_auc'] - eg['models_cross_roi']['Ex5_DT_Baseline']['roc_auc']:+.4f}",
+                ],
+            ],
+        )
+        add_para(
+            doc,
+            f"Key Lecture 07 Findings: (1) On Lung Cancer, our Decision Tree baseline reproduces the Lecture 07 Weka J48 "
+            f"benchmark (Acc = {fmt4(lc['models']['Ex5_DT_Full']['accuracy'])}; CFS 20-feature subset Acc = "
+            f"{fmt4(lc['models']['Ex5_DT_CFS']['accuracy'])}), while engineered smoking-burden/diet features and ensemble "
+            f"modeling lift Accuracy to {fmt4(lc['models']['Improved_Ensemble']['accuracy'])} and ROC-AUC to "
+            f"{fmt4(lc['models']['Improved_Ensemble']['roc_auc'])}, with our engineered Smoking_Pack_Index emerging as the "
+            f"#1 predictor. (2) On Kidney Disease, we exposed two severe leakage traps in the rebalanced file (target-copy "
+            f"column Disease_ID and pre-split SMOTE synthetic duplicates inflating DT Accuracy to "
+            f"{fmt4(kd['leakage_diagnostic_pre_smote']['accuracy'])}); on the clean clinical cohort with strictly in-fold "
+            f"class weighting and clinical ratios (ALB/TP, IgA/IgG, log Anti-PLA2R), Macro-F1 climbs from "
+            f"{fmt4(kd['models_4class']['Ex5_DT_Baseline']['macro_f1'])} to "
+            f"{fmt4(kd['models_4class']['Improved_Ensemble']['macro_f1'])} and Macro ROC-AUC reaches "
+            f"{fmt4(kd['models_4class']['Improved_Ensemble']['roc_auc'])} (Binary MN vs. IgAN AUC = "
+            f"{fmt4(kd['models_binary_mn_vs_igan']['Improved_Ensemble']['roc_auc'])}). (3) On Early Gastric Cancer, every "
+            f"ROI is class-pure (33 ROIs total); removing spatial X/Y coordinates and enforcing Cross-ROI Group CV reveals "
+            f"that the J48-style tree collapses toward the majority class (Macro-F1 = "
+            f"{fmt4(eg['models_cross_roi']['Ex5_DT_Baseline']['macro_f1'])}), whereas location-invariant morphometric "
+            f"descriptors (Feret_Elongation, BBox_Fill, Compactness) + class-balanced ensemble boost cell-level Macro-F1 "
+            f"to {fmt4(eg['models_cross_roi']['Improved_Ensemble']['macro_f1'])} and achieve unseen ROI-level aggregated "
+            f"ROC-AUC = {fmt4(eg['roi_level_aggregation']['roc_auc'])} (n = {eg['roi_level_aggregation']['n_rois']} ROIs)."
+        )
+        add_fig(
+            doc,
+            "fig5_lecture07_benchmark_comparison.png",
+            "Figure 5. Lecture 07 / Exercise 5 multi-dataset benchmark comparison across Lung Cancer, Kidney Disease, "
+            "and Early Gastric Cancer, contrasting Exercise 5 Decision Tree baselines against domain-engineered Random "
+            "Forest and Improved Ensemble models under leakage-free cross-validation.",
+        )
+        add_fig(
+            doc,
+            "fig6_lecture07_feature_importance_corr.png",
+            "Figure 6. Top-10 clinical and morphometric feature importances (LightGBM average split gain) across all "
+            "three Lecture 07 datasets, highlighting domain-engineered features (amber) alongside primary biomarkers.",
+        )
+
     # 5. Discussion & Limitations
     add_heading(doc, "5. Discussion, Biological Interpretation, and Limitations", 1)
     top3_str = ", ".join(f"{f['feature']} ({f['gain_pct']:.1f}%)" for f in top_feats[:3])
@@ -493,8 +579,9 @@ def main() -> None:
         f"All random seeds are globally fixed to SEED = {R['seed']} (PYTHONHASHSEED, Python random, NumPy, PyTorch, "
         f"scikit-learn, and LightGBM deterministic mode). Exact package dependencies are listed in requirements.txt. "
         f"Running `python category1_ml/ml_pipeline.py` regenerates category1_ml/ml_results.json, all CSV tables in "
-        f"category1_ml/tables/, and all four 300-DPI figures in category1_ml/figures/; running "
-        f"`python category1_ml/build_ml_report.py` reproduces this Word document verbatim."
+        f"category1_ml/tables/, and Figures 1–4 in category1_ml/figures/; running `python category1_ml/lecture07_pipeline.py` "
+        f"regenerates category1_ml/lecture07_results.json and Figures 5–6; running `python category1_ml/build_ml_report.py` "
+        f"reproduces this Word document verbatim."
     )
 
     # 7. Group Contribution Statement
@@ -518,8 +605,13 @@ def main() -> None:
         ],
     )
 
-    doc.save(OUT_DOCX)
-    print(f"Wrote Category 1 ML report to {OUT_DOCX}")
+    try:
+        doc.save(OUT_DOCX)
+        print(f"Wrote Category 1 ML report to {OUT_DOCX}")
+    except PermissionError:
+        alt = OUT_DOCX.with_name(OUT_DOCX.stem + "_v2" + OUT_DOCX.suffix)
+        doc.save(alt)
+        print(f"Target file locked (open in Word); wrote updated report to {alt}")
 
 
 if __name__ == "__main__":

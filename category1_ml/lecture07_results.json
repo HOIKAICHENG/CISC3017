@@ -1,0 +1,1013 @@
+{
+  "seed": 42,
+  "lung_cancer": {
+    "n_samples": 800,
+    "n_features_raw": 41,
+    "n_features_cfs": 20,
+    "n_features_eng": 47,
+    "class_balance": {
+      "class_0_no_cancer": 450,
+      "class_1_cancer": 350
+    },
+    "cv_scheme": "10-fold Stratified CV (ID removed)",
+    "models": {
+      "Ex5_DT_Full": {
+        "accuracy": 0.7,
+        "macro_f1": 0.6896638671761351,
+        "weighted_f1": 0.6967434102061796,
+        "roc_auc": 0.7563460317460319,
+        "confusion_matrix": [
+          [
+            353,
+            97
+          ],
+          [
+            143,
+            207
+          ]
+        ]
+      },
+      "Ex5_DT_CFS": {
+        "accuracy": 0.7125,
+        "macro_f1": 0.6989036164293896,
+        "weighted_f1": 0.7069014891179839,
+        "roc_auc": 0.769511111111111,
+        "confusion_matrix": [
+          [
+            370,
+            80
+          ],
+          [
+            150,
+            200
+          ]
+        ]
+      },
+      "LogReg_Eng": {
+        "accuracy": 0.795,
+        "macro_f1": 0.7899536361074823,
+        "weighted_f1": 0.7940232844078997,
+        "roc_auc": 0.8522857142857143,
+        "confusion_matrix": [
+          [
+            380,
+            70
+          ],
+          [
+            94,
+            256
+          ]
+        ]
+      },
+      "RF_Eng": {
+        "accuracy": 0.7675,
+        "macro_f1": 0.7599364993320814,
+        "weighted_f1": 0.7652629082531509,
+        "roc_auc": 0.8504634920634921,
+        "confusion_matrix": [
+          [
+            378,
+            72
+          ],
+          [
+            114,
+            236
+          ]
+        ]
+      },
+      "LGBM_Eng": {
+        "accuracy": 0.78125,
+        "macro_f1": 0.7764688788796621,
+        "weighted_f1": 0.7805553071876432,
+        "roc_auc": 0.8537269841269841,
+        "confusion_matrix": [
+          [
+            371,
+            79
+          ],
+          [
+            96,
+            254
+          ]
+        ]
+      },
+      "Improved_Ensemble": {
+        "accuracy": 0.7975,
+        "macro_f1": 0.7929963774366051,
+        "weighted_f1": 0.7968130067276178,
+        "roc_auc": 0.8650793650793651,
+        "confusion_matrix": [
+          [
+            378,
+            72
+          ],
+          [
+            90,
+            260
+          ]
+        ]
+      }
+    },
+    "ex5_chi2_top15": [
+      {
+        "feature": "SmokeEachTime",
+        "chi2": 52.88642797668609,
+        "chi2_p": 3.5340309935439387e-13,
+        "mutual_info": 0.104631418011367,
+        "corr_with_target": 0.4096154928189828
+      },
+      {
+        "feature": "Smoking",
+        "chi2": 42.70887156360672,
+        "chi2_p": 6.352353827429793e-11,
+        "mutual_info": 0.03769647027788259,
+        "corr_with_target": 0.3254985196252536
+      },
+      {
+        "feature": "TotalSmoked(Year)",
+        "chi2": 42.06893029635833,
+        "chi2_p": 8.811207315813028e-11,
+        "mutual_info": 0.10021381864704049,
+        "corr_with_target": 0.3764749865574986
+      },
+      {
+        "feature": "PhysicalExercise",
+        "chi2": 15.876636755032607,
+        "chi2_p": 6.7608190816453e-05,
+        "mutual_info": 0.021266578857836338,
+        "corr_with_target": -0.26444928783997435
+      },
+      {
+        "feature": "GiveUpDrinking(Age)",
+        "chi2": 12.79053968868963,
+        "chi2_p": 0.00034837660173667737,
+        "mutual_info": 0.0041286170144978485,
+        "corr_with_target": 0.15170733558390542
+      },
+      {
+        "feature": "GiveUpSmoking(Age)",
+        "chi2": 11.14306628608757,
+        "chi2_p": 0.0008434635194519918,
+        "mutual_info": 0.006726957001973455,
+        "corr_with_target": 0.15434884380310201
+      },
+      {
+        "feature": "FiredFood",
+        "chi2": 10.972095213313004,
+        "chi2_p": 0.0009249412422257606,
+        "mutual_info": 0.001981591977922026,
+        "corr_with_target": -0.2135964053238846
+      },
+      {
+        "feature": "Sex",
+        "chi2": 10.052399338113624,
+        "chi2_p": 0.0015214965113959852,
+        "mutual_info": 0.0,
+        "corr_with_target": -0.13631267293405958
+      },
+      {
+        "feature": "SmokedAge",
+        "chi2": 9.672497797832298,
+        "chi2_p": 0.001870468402114713,
+        "mutual_info": 0.05740763276699612,
+        "corr_with_target": 0.2731959618398347
+      },
+      {
+        "feature": "Education",
+        "chi2": 5.931680647719203,
+        "chi2_p": 0.014871052469835987,
+        "mutual_info": 0.029998896977202705,
+        "corr_with_target": -0.18260495898696202
+      },
+      {
+        "feature": "PeanutOil(Kg/Month)",
+        "chi2": 5.463342074243665,
+        "chi2_p": 0.019419469575423887,
+        "mutual_info": 0.057973785768236974,
+        "corr_with_target": -0.23978920345124313
+      },
+      {
+        "feature": "SenseOfTaste",
+        "chi2": 4.102468422488645,
+        "chi2_p": 0.04282065296749012,
+        "mutual_info": 0.05320823677712938,
+        "corr_with_target": -0.14266718328731717
+      },
+      {
+        "feature": "AnimalOil(Kg/Month)",
+        "chi2": 3.5506346217080687,
+        "chi2_p": 0.05952268085962153,
+        "mutual_info": 0.03506904986353199,
+        "corr_with_target": -0.11320746122207806
+      },
+      {
+        "feature": "SmokerNumber(InOffice)",
+        "chi2": 2.784414294581892,
+        "chi2_p": 0.09518548777977397,
+        "mutual_info": 0.0065057665462529,
+        "corr_with_target": 0.12773804059145993
+      },
+      {
+        "feature": "SourFood",
+        "chi2": 2.767021619877381,
+        "chi2_p": 0.09622505401202062,
+        "mutual_info": 0.01470379230304486,
+        "corr_with_target": -0.14864116086074916
+      }
+    ],
+    "lgb_gain_top15": [
+      {
+        "feature": "Smoking_Pack_Index",
+        "gain_pct": 15.59834986636115
+      },
+      {
+        "feature": "PeanutOil(Kg/Month)",
+        "gain_pct": 7.414028421624355
+      },
+      {
+        "feature": "Grain_Total",
+        "gain_pct": 6.393016434499678
+      },
+      {
+        "feature": "PhysicalExercise",
+        "gain_pct": 5.175733899989689
+      },
+      {
+        "feature": "Rice(Kg/Month)",
+        "gain_pct": 4.788992013219913
+      },
+      {
+        "feature": "SmokeEachTime",
+        "gain_pct": 3.922447262873898
+      },
+      {
+        "feature": "FiredFood",
+        "gain_pct": 3.7716716327623354
+      },
+      {
+        "feature": "Weight",
+        "gain_pct": 3.766634409077177
+      },
+      {
+        "feature": "Height",
+        "gain_pct": 3.6627243380872185
+      },
+      {
+        "feature": "Passive_Smoke_Total",
+        "gain_pct": 3.4631797164221774
+      },
+      {
+        "feature": "Age",
+        "gain_pct": 3.2598916371374567
+      },
+      {
+        "feature": "Noodle(Kg/Month)",
+        "gain_pct": 3.009461028837881
+      },
+      {
+        "feature": "TotalSmoked(Year)",
+        "gain_pct": 2.9802086710286817
+      },
+      {
+        "feature": "BloodType",
+        "gain_pct": 2.8370637459624697
+      },
+      {
+        "feature": "SourFood",
+        "gain_pct": 2.668129877838581
+      }
+    ]
+  },
+  "kidney_disease": {
+    "n_samples_raw": 300,
+    "n_samples_4class": 294,
+    "dropped_ultra_rare_subtypes": {
+      "mild_mes_prolif_IgA_neph": 2,
+      "sev_mes_prolif_IgA_neph": 2,
+      "atp_mem_neph": 1,
+      "FSGS_IgA_neph": 1
+    },
+    "class_names_4class": [
+      "focal_prolif_IgA_neph",
+      "focal_prolif_sclero_IgA_neph",
+      "mem_neph",
+      "prolif_sclero_IgA_neph"
+    ],
+    "cv_scheme": "5-fold Stratified CV (strictly in-fold scaling & class weighting, no pre-split SMOTE)",
+    "leakage_diagnostic_pre_smote": {
+      "accuracy": 0.825,
+      "macro_f1": 0.8257237714786924,
+      "weighted_f1": 0.8257237714786922,
+      "roc_auc": 0.9087583333333334,
+      "confusion_matrix": [
+        [
+          80,
+          12,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          20,
+          68,
+          0,
+          6,
+          1,
+          5
+        ],
+        [
+          4,
+          2,
+          89,
+          0,
+          2,
+          3
+        ],
+        [
+          6,
+          0,
+          0,
+          94,
+          0,
+          0
+        ],
+        [
+          8,
+          4,
+          5,
+          2,
+          76,
+          5
+        ],
+        [
+          1,
+          8,
+          1,
+          1,
+          1,
+          88
+        ]
+      ]
+    },
+    "models_4class": {
+      "Ex5_DT_Baseline": {
+        "accuracy": 0.7380952380952381,
+        "macro_f1": 0.5723506069094304,
+        "weighted_f1": 0.7378284647192209,
+        "roc_auc": 0.7601965406254487,
+        "confusion_matrix": [
+          [
+            20,
+            11,
+            4,
+            5
+          ],
+          [
+            12,
+            13,
+            5,
+            6
+          ],
+          [
+            6,
+            4,
+            164,
+            4
+          ],
+          [
+            6,
+            8,
+            6,
+            20
+          ]
+        ]
+      },
+      "LogReg_Eng": {
+        "accuracy": 0.8367346938775511,
+        "macro_f1": 0.7179112190348145,
+        "weighted_f1": 0.8379917692154947,
+        "roc_auc": 0.9303406843017821,
+        "confusion_matrix": [
+          [
+            32,
+            5,
+            0,
+            3
+          ],
+          [
+            8,
+            19,
+            1,
+            8
+          ],
+          [
+            4,
+            2,
+            170,
+            2
+          ],
+          [
+            5,
+            8,
+            2,
+            25
+          ]
+        ]
+      },
+      "RF_Eng": {
+        "accuracy": 0.7857142857142857,
+        "macro_f1": 0.6107743835305439,
+        "weighted_f1": 0.7763218110892629,
+        "roc_auc": 0.9171517359252751,
+        "confusion_matrix": [
+          [
+            26,
+            7,
+            3,
+            4
+          ],
+          [
+            14,
+            11,
+            4,
+            7
+          ],
+          [
+            2,
+            0,
+            174,
+            2
+          ],
+          [
+            7,
+            8,
+            5,
+            20
+          ]
+        ]
+      },
+      "LGBM_Eng": {
+        "accuracy": 0.7959183673469388,
+        "macro_f1": 0.6308441109912375,
+        "weighted_f1": 0.7919753381446255,
+        "roc_auc": 0.9157368084755397,
+        "confusion_matrix": [
+          [
+            26,
+            8,
+            2,
+            4
+          ],
+          [
+            14,
+            11,
+            2,
+            9
+          ],
+          [
+            3,
+            1,
+            172,
+            2
+          ],
+          [
+            8,
+            5,
+            2,
+            25
+          ]
+        ]
+      },
+      "Improved_Ensemble": {
+        "accuracy": 0.8129251700680272,
+        "macro_f1": 0.6647659113108902,
+        "weighted_f1": 0.8107599066280182,
+        "roc_auc": 0.935206262817748,
+        "confusion_matrix": [
+          [
+            29,
+            6,
+            1,
+            4
+          ],
+          [
+            11,
+            14,
+            2,
+            9
+          ],
+          [
+            3,
+            1,
+            172,
+            2
+          ],
+          [
+            6,
+            8,
+            2,
+            24
+          ]
+        ]
+      }
+    },
+    "models_binary_mn_vs_igan": {
+      "Ex5_DT_Baseline": {
+        "accuracy": 0.9033333333333333,
+        "macro_f1": 0.8994440527514187,
+        "weighted_f1": 0.9032674133234703,
+        "roc_auc": 0.9003185742647398,
+        "confusion_matrix": [
+          [
+            106,
+            15
+          ],
+          [
+            14,
+            165
+          ]
+        ]
+      },
+      "Improved_Ensemble": {
+        "accuracy": 0.9633333333333334,
+        "macro_f1": 0.9619600926790469,
+        "weighted_f1": 0.9633574252746367,
+        "roc_auc": 0.9879495821598412,
+        "confusion_matrix": [
+          [
+            116,
+            5
+          ],
+          [
+            6,
+            173
+          ]
+        ]
+      }
+    },
+    "ex5_chi2_top15": [
+      {
+        "feature": "Anti-PLA2R",
+        "chi2": 67.77528089887632,
+        "chi2_p": 1.2780039227037773e-14,
+        "mutual_info": 0.24144134649042637,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "PLA2R",
+        "chi2": 39.75280898876399,
+        "chi2_p": 1.2021282772078273e-08,
+        "mutual_info": 0.11658366334413128,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "ALB",
+        "chi2": 14.357444473574999,
+        "chi2_p": 0.00245686152607433,
+        "mutual_info": 0.3438378639242876,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "TP",
+        "chi2": 13.477507347369146,
+        "chi2_p": 0.0037099372670455727,
+        "mutual_info": 0.2869695539762167,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "urine protein",
+        "chi2": 9.456740796514545,
+        "chi2_p": 0.02379604690035651,
+        "mutual_info": 0.1487229855823753,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "Cre",
+        "chi2": 9.124549081598154,
+        "chi2_p": 0.027679962272929192,
+        "mutual_info": 0.2650758634227208,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "IgA",
+        "chi2": 7.95241326883476,
+        "chi2_p": 0.04700548599961544,
+        "mutual_info": 0.23217558857542664,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "IgG",
+        "chi2": 7.5908525957924775,
+        "chi2_p": 0.055269442544666376,
+        "mutual_info": 0.285644328694161,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "Anti-SSA",
+        "chi2": 7.0720224719101035,
+        "chi2_p": 0.06963725826492079,
+        "mutual_info": 0.011269202261373845,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "red blood cells ul",
+        "chi2": 6.727623035209852,
+        "chi2_p": 0.08110515204476854,
+        "mutual_info": 0.1160190204331959,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "red blood cells HP",
+        "chi2": 6.717414374270462,
+        "chi2_p": 0.08147147892474131,
+        "mutual_info": 0.11418845017596557,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "Anti-n-RNP",
+        "chi2": 6.673595505617975,
+        "chi2_p": 0.08306206936166143,
+        "mutual_info": 0.009448094327534573,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "Anti-nuclear antibodies",
+        "chi2": 6.669083001087343,
+        "chi2_p": 0.08322755921837943,
+        "mutual_info": 0.0,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "Age",
+        "chi2": 6.287005019806443,
+        "chi2_p": 0.09845178643543893,
+        "mutual_info": 0.10387870408441935,
+        "corr_with_target": 0.0
+      },
+      {
+        "feature": "eGFR",
+        "chi2": 4.783678665886261,
+        "chi2_p": 0.1883400720657226,
+        "mutual_info": 0.17196471987750495,
+        "corr_with_target": 0.0
+      }
+    ],
+    "lgb_gain_top15": [
+      {
+        "feature": "ALB",
+        "gain_pct": 12.16789655497375
+      },
+      {
+        "feature": "Cre",
+        "gain_pct": 9.240710689829235
+      },
+      {
+        "feature": "urine protein",
+        "gain_pct": 8.643898068689966
+      },
+      {
+        "feature": "IgA",
+        "gain_pct": 6.604942229637217
+      },
+      {
+        "feature": "TP",
+        "gain_pct": 5.408564817800123
+      },
+      {
+        "feature": "Anti-PLA2R",
+        "gain_pct": 5.256020884238162
+      },
+      {
+        "feature": "Age",
+        "gain_pct": 4.327263567657713
+      },
+      {
+        "feature": "eGFR",
+        "gain_pct": 3.6596944991314917
+      },
+      {
+        "feature": "IgG",
+        "gain_pct": 3.5472891850005452
+      },
+      {
+        "feature": "CysC",
+        "gain_pct": 3.377215166524522
+      },
+      {
+        "feature": "log_Cre",
+        "gain_pct": 3.263809515996691
+      },
+      {
+        "feature": "red blood cells ul",
+        "gain_pct": 3.2257890108942098
+      },
+      {
+        "feature": "ALB_TP_ratio",
+        "gain_pct": 3.172759393507901
+      },
+      {
+        "feature": "Hb",
+        "gain_pct": 2.6024838508535586
+      },
+      {
+        "feature": "IgA_IgG_ratio",
+        "gain_pct": 2.4681672829403953
+      }
+    ]
+  },
+  "early_gastric_cancer": {
+    "n_samples": 7710,
+    "n_rois": 33,
+    "n_features_morph": 16,
+    "n_features_eng": 24,
+    "dropped_spatial_leak_cols": [
+      "X",
+      "Y",
+      "XM",
+      "YM",
+      "BX",
+      "BY",
+      "FeretX",
+      "FeretY"
+    ],
+    "class_balance": {
+      "NEC": 4758,
+      "EC": 2952
+    },
+    "cv_scheme": "5-fold StratifiedGroupKFold by ROI (zero ROI overlap, spatial X/Y coordinates dropped)",
+    "leakage_diagnostic_naive_row_xy": {
+      "accuracy": 0.6347600518806744,
+      "macro_f1": 0.5593212632946334,
+      "weighted_f1": 0.6020304959549438,
+      "roc_auc": 0.6422072552745283,
+      "confusion_matrix": [
+        [
+          4042,
+          716
+        ],
+        [
+          2100,
+          852
+        ]
+      ]
+    },
+    "models_cross_roi": {
+      "Ex5_DT_Baseline": {
+        "accuracy": 0.6171206225680934,
+        "macro_f1": 0.3816169393647738,
+        "weighted_f1": 0.47100736640663915,
+        "roc_auc": 0.562564290523107,
+        "confusion_matrix": [
+          [
+            4758,
+            0
+          ],
+          [
+            2952,
+            0
+          ]
+        ]
+      },
+      "LogReg_Eng": {
+        "accuracy": 0.5770428015564202,
+        "macro_f1": 0.565606403098984,
+        "weighted_f1": 0.582116503509959,
+        "roc_auc": 0.5975146266279813,
+        "confusion_matrix": [
+          [
+            2850,
+            1908
+          ],
+          [
+            1353,
+            1599
+          ]
+        ]
+      },
+      "RF_Eng": {
+        "accuracy": 0.5937743190661479,
+        "macro_f1": 0.5667375454080393,
+        "weighted_f1": 0.592089784881842,
+        "roc_auc": 0.5908949098423308,
+        "confusion_matrix": [
+          [
+            3252,
+            1506
+          ],
+          [
+            1626,
+            1326
+          ]
+        ]
+      },
+      "LGBM_Eng": {
+        "accuracy": 0.575745784695201,
+        "macro_f1": 0.5601231760665968,
+        "weighted_f1": 0.5795412291865274,
+        "roc_auc": 0.578654222071855,
+        "confusion_matrix": [
+          [
+            2946,
+            1812
+          ],
+          [
+            1459,
+            1493
+          ]
+        ]
+      },
+      "Improved_Ensemble": {
+        "accuracy": 0.5915693904020752,
+        "macro_f1": 0.5717909471636182,
+        "weighted_f1": 0.5933478985749963,
+        "roc_auc": 0.5959387612476377,
+        "confusion_matrix": [
+          [
+            3109,
+            1649
+          ],
+          [
+            1500,
+            1452
+          ]
+        ]
+      }
+    },
+    "roi_level_aggregation": {
+      "n_rois": 33,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6616961789375583,
+      "roc_auc": 0.8759398496240601
+    },
+    "ex5_chi2_top15": [
+      {
+        "feature": "MinFeret",
+        "chi2": 14.240159810809034,
+        "chi2_p": 0.00016089988535622306,
+        "mutual_info": 0.013345520408201805,
+        "corr_with_target": 0.15765402195188902
+      },
+      {
+        "feature": "Perim.",
+        "chi2": 12.744410561166472,
+        "chi2_p": 0.0003570746559521119,
+        "mutual_info": 0.020556704661804703,
+        "corr_with_target": 0.14486480512190036
+      },
+      {
+        "feature": "Minor",
+        "chi2": 12.354954104901232,
+        "chi2_p": 0.0004398178020771421,
+        "mutual_info": 0.008361289484358103,
+        "corr_with_target": 0.15609977011178808
+      },
+      {
+        "feature": "Height",
+        "chi2": 11.218408974375436,
+        "chi2_p": 0.0008098989940201783,
+        "mutual_info": 0.008629329058617907,
+        "corr_with_target": 0.1494793824867504
+      },
+      {
+        "feature": "Feret",
+        "chi2": 10.854546551712176,
+        "chi2_p": 0.0009855349196436945,
+        "mutual_info": 0.007565392856209163,
+        "corr_with_target": 0.13786557445856126
+      },
+      {
+        "feature": "Width",
+        "chi2": 10.82654526972099,
+        "chi2_p": 0.0010005515351716014,
+        "mutual_info": 0.011433229818444302,
+        "corr_with_target": 0.12588830742127446
+      },
+      {
+        "feature": "IntDen",
+        "chi2": 9.105725065910871,
+        "chi2_p": 0.0025481069075650193,
+        "mutual_info": 0.0171115422962409,
+        "corr_with_target": 0.12642075024799385
+      },
+      {
+        "feature": "RawIntDen",
+        "chi2": 9.105725065910871,
+        "chi2_p": 0.0025481069075650193,
+        "mutual_info": 0.01899329403327754,
+        "corr_with_target": 0.12642075024799385
+      },
+      {
+        "feature": "Area",
+        "chi2": 9.10572506591086,
+        "chi2_p": 0.0025481069075650345,
+        "mutual_info": 0.014864352892308252,
+        "corr_with_target": 0.12642075024799376
+      },
+      {
+        "feature": "Major",
+        "chi2": 8.650017100080069,
+        "chi2_p": 0.0032705828731274503,
+        "mutual_info": 0.015490946766666402,
+        "corr_with_target": 0.13121296189983273
+      },
+      {
+        "feature": "Circ.",
+        "chi2": 6.528129010632072,
+        "chi2_p": 0.010618158869748403,
+        "mutual_info": 0.008371408396703917,
+        "corr_with_target": -0.12782992269995022
+      },
+      {
+        "feature": "Solidity",
+        "chi2": 1.7770831567316057,
+        "chi2_p": 0.1825079062782189,
+        "mutual_info": 0.0112799058986357,
+        "corr_with_target": -0.10921502700744129
+      },
+      {
+        "feature": "FeretAngle",
+        "chi2": 0.7886477629912684,
+        "chi2_p": 0.3745093256899158,
+        "mutual_info": 0.000706418590668223,
+        "corr_with_target": -0.02771762750705848
+      },
+      {
+        "feature": "Angle",
+        "chi2": 0.02071989329717301,
+        "chi2_p": 0.8855446406701298,
+        "mutual_info": 0.0,
+        "corr_with_target": -0.004355013473661205
+      },
+      {
+        "feature": "AR",
+        "chi2": 0.014009367142443779,
+        "chi2_p": 0.9057814893694935,
+        "mutual_info": 0.0,
+        "corr_with_target": -0.004795725866429304
+      }
+    ],
+    "lgb_gain_top15": [
+      {
+        "feature": "Solidity",
+        "gain_pct": 8.032914482944111
+      },
+      {
+        "feature": "MinFeret",
+        "gain_pct": 7.97832429075859
+      },
+      {
+        "feature": "Angle",
+        "gain_pct": 7.749377629437005
+      },
+      {
+        "feature": "FeretAngle",
+        "gain_pct": 7.716972658158413
+      },
+      {
+        "feature": "Feret_Elongation",
+        "gain_pct": 7.531720968602146
+      },
+      {
+        "feature": "BBox_Fill",
+        "gain_pct": 7.024182257841584
+      },
+      {
+        "feature": "Minor",
+        "gain_pct": 6.557355119314782
+      },
+      {
+        "feature": "Circ.",
+        "gain_pct": 5.438793150619616
+      },
+      {
+        "feature": "AR",
+        "gain_pct": 4.669072574926609
+      },
+      {
+        "feature": "Area",
+        "gain_pct": 4.60617513761366
+      },
+      {
+        "feature": "Feret",
+        "gain_pct": 4.292923504770358
+      },
+      {
+        "feature": "Compactness",
+        "gain_pct": 4.1345728912456305
+      },
+      {
+        "feature": "Height",
+        "gain_pct": 4.091393529966599
+      },
+      {
+        "feature": "Major",
+        "gain_pct": 4.013041127869434
+      },
+      {
+        "feature": "Width",
+        "gain_pct": 3.8529001332750488
+      }
+    ]
+  }
+}

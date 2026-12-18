@@ -1,6 +1,6 @@
 # CISC3017 Bioinformatics — Final Project (2026)
 
-University of Macau · **Category 1: Machine Learning Project** (Cross-Dataset Prediction of Human TCR Antigen Specificity), accompanied by exploratory profiling utilities and a Category 2 biostatistical reference analysis.
+University of Macau · **Category 1: Machine Learning Project** — featuring (1) a full three-stage cross-dataset TCR antigen specificity ML pipeline and (2) complete Lecture 07 / Exercise 5 multi-dataset clinical benchmark reproduction & improvement (`Lung Cancer`, `Kidney Disease`, `Early Gastric Cancer`), accompanied by exploratory profiling utilities and a Category 2 biostatistical reference analysis.
 
 ---
 
@@ -11,24 +11,33 @@ CISC3017/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
-├── data/                                            # Curated TCR-epitope datasets
+├── data/
 │   ├── inclass_dataset.xlsx                         # In-class VDJdb workbook (24,275 raw -> 21,809 unique)
 │   ├── out-of-class dataset.xlsx                    # Out-of-class VDJdb workbook (69,359 raw -> 36,850 unseen unique)
-│   └── TCR dataset for analysis.xlsx                # McPAS-TCR reference dataset (optional)
+│   ├── TCR dataset for analysis.xlsx                # McPAS-TCR reference dataset (optional)
+│   └── lecture07/                                   # Lecture 07 / Exercise 5 clinical benchmark datasets
+│       ├── lung_cancer/                             # LungCancer.csv (n=800, 41 features), LungCancer_cfs.csv
+│       ├── kidney_disease/                          # KidneyDisease.csv (n=300, 30 biomarkers)
+│       └── early_gastric_cancer/                    # EarlyGastricCancer.csv (n=7,710 cells, 33 tissue ROIs)
 ├── category1_ml/                                    # Main Category 1: Machine Learning Project
-│   ├── ml_pipeline.py                               # End-to-end 3-stage ML pipeline (SEED=42)
-│   ├── build_ml_report.py                           # Synchronized Word report generator
-│   ├── ml_results.json                              # Full reproducible metrics, shift stats & tuning log
-│   ├── figures/                                     # 4 publication-grade 300-DPI PNG figures
+│   ├── ml_pipeline.py                               # Track 1: 3-stage cross-dataset ML pipeline (SEED=42)
+│   ├── lecture07_pipeline.py                        # Track 2: Lecture 07 multi-dataset benchmark & improvement (SEED=42)
+│   ├── build_ml_report.py                           # Synchronized Word report generator (reads both JSON logs)
+│   ├── ml_results.json                              # Full Track 1 metrics, shift stats & validation tuning log
+│   ├── lecture07_results.json                       # Full Track 2 metrics, leakage diagnostics & feature gains
+│   ├── figures/                                     # 6 publication-grade 300-DPI PNG figures
 │   │   ├── fig1_eda_distribution_shift.png
 │   │   ├── fig2_model_performance_comparison.png
 │   │   ├── fig3_interpretability_confusion_importance.png
-│   │   └── fig4_ablation_and_per_class_f1.png
-│   ├── tables/                                      # Exported CSV audit & comparison tables
+│   │   ├── fig4_ablation_and_per_class_f1.png
+│   │   ├── fig5_lecture07_benchmark_comparison.png
+│   │   └── fig6_lecture07_feature_importance_corr.png
+│   ├── tables/                                      # Exported CSV audit & fair comparison tables
 │   │   ├── deduplication_audit.csv
 │   │   ├── fair_comparison.csv
 │   │   ├── per_class_comparison.csv
-│   │   └── top30_feature_importance.csv
+│   │   ├── top30_feature_importance.csv
+│   │   └── lecture07_benchmark_comparison.csv
 │   └── reports/
 │       └── CISC3017_Category1_ML_Project_Report.docx
 ├── category2_biostatistics/                         # Category 2 biostatistics reference pipeline
@@ -60,29 +69,21 @@ python -m pip install -r requirements.txt
 All random seeds are globally fixed to `SEED = 42` (`PYTHONHASHSEED`, `random`, `numpy`, `torch`, `scikit-learn`, and `lightgbm` deterministic mode).
 
 ```bash
-# 1. Run full 3-stage ML pipeline (Step 1 Baseline -> Step 2 Leakage-Free Transfer -> Step 3 Improvement)
+# 1. Track 1: Full 3-stage cross-dataset ML pipeline (VDJdb In-class -> Unseen Out-of-class + Figures 1-4)
 python category1_ml/ml_pipeline.py
 
-# 2. Regenerate the Word report directly from ml_results.json and category1_ml/figures/
+# 2. Track 2: Lecture 07 / Exercise 5 multi-dataset clinical benchmarks (Lung, Kidney, Gastric + Figures 5-6)
+python category1_ml/lecture07_pipeline.py
+
+# 3. Regenerate the unified Word report directly from ml_results.json & lecture07_results.json
 python category1_ml/build_ml_report.py
-```
-
-### Optional Utilities
-
-```bash
-# Data overlap & exploratory profiling
-python scripts/profile_overlap.py
-python scripts/profile_data.py
-python scripts/profile_score.py
-
-# Category 2 biostatistics reference analysis
-python category2_biostatistics/analysis.py
-python category2_biostatistics/build_report.py
 ```
 
 ---
 
-## Key Category 1 Results (Unseen Out-of-Class, `n = 36,850`, 0% Overlap)
+## Key Experimental Results
+
+### Track 1 — Cross-Dataset VDJdb Transfer (Unseen Out-of-Class, `n = 36,850`, 0% Overlap)
 
 | Stage / Model | Accuracy | Macro-F1 | Weighted-F1 | Macro ROC-AUC | Macro PR-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -91,5 +92,12 @@ python category2_biostatistics/build_report.py
 | **Step 3 Improved Hybrid Ensemble (Unseen Out)** | **0.8245** | **0.6964** | **0.8209** | **0.9408** | **0.7492** |
 | *Gain (Step 3 vs. Step 2 Transfer Baseline)* | *+0.0026* | ***+0.0268*** | *+0.0069* | *+0.0059* | *+0.0174* |
 
-- **Anti-leakage verification**: 100% of `inclass_dataset.xlsx` keys overlap inside `out-of-class dataset.xlsx`; evaluating without deduplication artificially inflates Baseline RF Macro-F1 to `0.7286` (+5.90 pp).
-- **Strict novel-CDR3 generalization** (`n = 33,743` unseen records with zero CDR3 overlap with in-class): Macro-F1 improves from `0.6601` to **`0.6868` (+2.67 pp)**.
+### Track 2 — Lecture 07 / Exercise 5 Structured Medical Benchmarks (Leakage-Free CV)
+
+| Dataset | Validation Protocol | Ex5 DT Baseline (Acc / F1 / AUC) | Improved Ensemble (Acc / F1 / AUC) | Gain (Macro-F1 / AUC) |
+| :--- | :--- | :---: | :---: | :---: |
+| Lung Cancer (`n=800`, Binary) | 10-Fold Stratified CV (`ID` dropped) | 0.7000 / 0.6897 / 0.7563 | **0.7975 / 0.7930 / 0.8651** | **+0.1033 / +0.1088** |
+| Kidney Disease (`n=294`, 4-Class) | 5-Fold Clean CV (No pre-split SMOTE / `Disease_ID`) | 0.7381 / 0.5724 / 0.7602 | **0.8129 / 0.6648 / 0.9352** | **+0.0924 / +0.1750** |
+| Kidney Binary MN vs IgAN (`n=300`) | 5-Fold Clean CV (In-fold class weights) | 0.9033 / 0.9001 / 0.9003 | **0.9633 / 0.9621 / 0.9879** | **+0.0620 / +0.0876** |
+| Early Gastric Cancer (`n=7,710`, 33 ROIs) | 5-Fold Cross-ROI Group CV (`X/Y` dropped) | 0.6171 / 0.3816 / 0.5626 | **0.5916 / 0.5718 / 0.5959** | **+0.1902 / +0.0333** |
+| Early Gastric — Unseen ROI-Level (`n=33` ROIs) | Aggregated cell probabilities per unseen ROI | — | **Acc 0.6667 / F1 0.6617 / AUC 0.8759** | Slide-level generalization |

@@ -1,0 +1,17 @@
+Dataset,Validation_Scheme,Model,Accuracy,Macro_F1,Weighted_F1,ROC_AUC
+"Lung Cancer (n=800, Binary)",10-fold Stratified CV (ID removed),Ex5_DT_Full,0.7,0.6896638671761351,0.6967434102061796,0.7563460317460319
+"Lung Cancer (n=800, Binary)",10-fold Stratified CV (ID removed),Ex5_DT_CFS,0.7125,0.6989036164293896,0.7069014891179839,0.769511111111111
+"Lung Cancer (n=800, Binary)",10-fold Stratified CV (ID removed),LogReg_Eng,0.795,0.7899536361074823,0.7940232844078997,0.8522857142857143
+"Lung Cancer (n=800, Binary)",10-fold Stratified CV (ID removed),RF_Eng,0.7675,0.7599364993320814,0.7652629082531509,0.8504634920634921
+"Lung Cancer (n=800, Binary)",10-fold Stratified CV (ID removed),LGBM_Eng,0.78125,0.7764688788796621,0.7805553071876432,0.8537269841269841
+"Lung Cancer (n=800, Binary)",10-fold Stratified CV (ID removed),Improved_Ensemble,0.7975,0.7929963774366051,0.7968130067276178,0.8650793650793651
+"Kidney Disease (n=294, 4-Class)","5-fold Stratified CV (strictly in-fold scaling & class weighting, no pre-split SMOTE)",Ex5_DT_Baseline,0.7380952380952381,0.5723506069094304,0.7378284647192209,0.7601965406254487
+"Kidney Disease (n=294, 4-Class)","5-fold Stratified CV (strictly in-fold scaling & class weighting, no pre-split SMOTE)",LogReg_Eng,0.8367346938775511,0.7179112190348145,0.8379917692154947,0.9303406843017821
+"Kidney Disease (n=294, 4-Class)","5-fold Stratified CV (strictly in-fold scaling & class weighting, no pre-split SMOTE)",RF_Eng,0.7857142857142857,0.6107743835305439,0.7763218110892629,0.9171517359252751
+"Kidney Disease (n=294, 4-Class)","5-fold Stratified CV (strictly in-fold scaling & class weighting, no pre-split SMOTE)",LGBM_Eng,0.7959183673469388,0.6308441109912375,0.7919753381446255,0.9157368084755397
+"Kidney Disease (n=294, 4-Class)","5-fold Stratified CV (strictly in-fold scaling & class weighting, no pre-split SMOTE)",Improved_Ensemble,0.8129251700680272,0.6647659113108902,0.8107599066280182,0.935206262817748
+"Early Gastric Cancer (n=7,710, 33 ROIs)","5-fold StratifiedGroupKFold by ROI (zero ROI overlap, spatial X/Y coordinates dropped)",Ex5_DT_Baseline,0.6171206225680934,0.3816169393647738,0.47100736640663915,0.562564290523107
+"Early Gastric Cancer (n=7,710, 33 ROIs)","5-fold StratifiedGroupKFold by ROI (zero ROI overlap, spatial X/Y coordinates dropped)",LogReg_Eng,0.5770428015564202,0.565606403098984,0.582116503509959,0.5975146266279813
+"Early Gastric Cancer (n=7,710, 33 ROIs)","5-fold StratifiedGroupKFold by ROI (zero ROI overlap, spatial X/Y coordinates dropped)",RF_Eng,0.5937743190661479,0.5667375454080393,0.592089784881842,0.5908949098423308
+"Early Gastric Cancer (n=7,710, 33 ROIs)","5-fold StratifiedGroupKFold by ROI (zero ROI overlap, spatial X/Y coordinates dropped)",LGBM_Eng,0.575745784695201,0.5601231760665968,0.5795412291865274,0.578654222071855
+"Early Gastric Cancer (n=7,710, 33 ROIs)","5-fold StratifiedGroupKFold by ROI (zero ROI overlap, spatial X/Y coordinates dropped)",Improved_Ensemble,0.5915693904020752,0.5717909471636182,0.5933478985749963,0.5959387612476377
