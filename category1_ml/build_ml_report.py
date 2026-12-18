@@ -14,6 +14,8 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent
@@ -26,7 +28,15 @@ OUT_DOCX = REPORT_DIR / "CISC3017_Category1_ML_Project_Report.docx"
 
 
 def add_heading(doc: Document, text: str, level: int = 1) -> None:
-    doc.add_heading(text, level=level)
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(16 if level == 1 else 12)
+    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.keep_with_next = True
+    run = p.add_run(text)
+    run.bold = True
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(13 if level == 1 else 12)
+    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
 
 def add_para(
@@ -35,51 +45,134 @@ def add_para(
     *,
     italic: bool = False,
     bold: bool = False,
-    size: int = 11,
-    space_after: int = 7,
+    size: int = 12,
+    space_after: int = 8,
 ):
     para = doc.add_paragraph()
     run = para.add_run(text)
     run.italic = italic
     run.bold = bold
     run.font.size = Pt(size)
-    run.font.name = "Calibri"
+    run.font.name = "Times New Roman"
+    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    para.paragraph_format.line_spacing = 1.4
     para.paragraph_format.space_after = Pt(space_after)
     para.paragraph_format.space_before = Pt(0)
     return para
 
 
-def add_fig(doc: Document, filename: str, caption: str, width_in: float = 6.4) -> None:
+def add_fig(doc: Document, filename: str, caption: str, width_in: float = 6.3) -> None:
     img_path = FIG_DIR / filename
     if not img_path.exists():
         raise FileNotFoundError(f"Expected figure not found: {img_path}")
-    doc.add_picture(str(img_path), width=Inches(width_in))
+    p_img = doc.add_paragraph()
+    p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img.paragraph_format.space_before = Pt(6)
+    p_img.paragraph_format.space_after = Pt(4)
+    p_img.paragraph_format.keep_with_next = True
+    p_img.add_run().add_picture(str(img_path), width=Inches(width_in))
+
     cap = doc.add_paragraph()
     run = cap.add_run(caption)
     run.italic = True
-    run.font.size = Pt(9.5)
-    run.font.color.rgb = RGBColor(0x44, 0x44, 0x44)
-    cap.paragraph_format.space_after = Pt(10)
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(11)
+    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    cap.paragraph_format.line_spacing = 1.35
+    cap.paragraph_format.space_after = Pt(12)
+
+
+def _set_cell_shading(cell, fill_hex: str) -> None:
+    shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
+    cell._tc.get_or_add_tcPr().append(shading)
+
+
+def _set_table_borders(table, color: str = "CFCBC4") -> None:
+    tblPr = table._tbl.tblPr
+    borders = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        f'  <w:top w:val="single" w:sz="4" w:space="0" w:color="{color}"/>'
+        f'  <w:bottom w:val="single" w:sz="4" w:space="0" w:color="{color}"/>'
+        f'  <w:left w:val="single" w:sz="4" w:space="0" w:color="{color}"/>'
+        f'  <w:right w:val="single" w:sz="4" w:space="0" w:color="{color}"/>'
+        f'  <w:insideH w:val="single" w:sz="4" w:space="0" w:color="{color}"/>'
+        f'  <w:insideV w:val="single" w:sz="4" w:space="0" w:color="{color}"/>'
+        f'</w:tblBorders>'
+    )
+    tblPr.append(borders)
 
 
 def add_table(doc: Document, headers: list[str], rows: list[list[str]]) -> None:
     table = doc.add_table(rows=1 + len(rows), cols=len(headers))
-    table.style = "Table Grid"
+    _set_table_borders(table)
+    # Mark header row to repeat across page breaks
+    trPr = table.rows[0]._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
+
     for i, h in enumerate(headers):
         cell = table.rows[0].cells[i]
+        _set_cell_shading(cell, "F2EFE9")
         cell.text = h
         for para in cell.paragraphs:
+            para.paragraph_format.space_before = Pt(3)
+            para.paragraph_format.space_after = Pt(3)
             for run in para.runs:
                 run.bold = True
-                run.font.size = Pt(9.5)
+                run.font.name = "Times New Roman"
+                run.font.size = Pt(10)
     for r, row in enumerate(rows):
         for c, val in enumerate(row):
             cell = table.rows[r + 1].cells[c]
             cell.text = str(val)
             for para in cell.paragraphs:
+                para.paragraph_format.space_before = Pt(3)
+                para.paragraph_format.space_after = Pt(3)
                 for run in para.runs:
-                    run.font.size = Pt(9.5)
+                    run.font.name = "Times New Roman"
+                    run.font.size = Pt(10)
     doc.add_paragraph()
+
+
+def add_cover_page(doc: Document) -> None:
+    """Centered Times New Roman cover page matching the CISC3017 HW03 PDF format."""
+    # Vertical top spacer to center the cover block cleanly on Page 1
+    spacer = doc.add_paragraph()
+    spacer.paragraph_format.space_before = Pt(120)
+    spacer.paragraph_format.space_after = Pt(0)
+
+    def add_centered_line(bold_prefix: str, normal_text: str = "", space_after: int = 16) -> None:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(space_after)
+        if bold_prefix:
+            r1 = p.add_run(bold_prefix)
+            r1.bold = True
+            r1.font.name = "Times New Roman"
+            r1.font.size = Pt(12)
+            r1.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+        if normal_text:
+            r2 = p.add_run(normal_text)
+            r2.bold = False
+            r2.font.name = "Times New Roman"
+            r2.font.size = Pt(12)
+            r2.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+
+    add_centered_line("University of Macau", space_after=14)
+    add_centered_line("CISC3017 Bioinformatics", space_after=14)
+    add_centered_line("Final Project (Category 1: Machine Learning Project)", space_after=16)
+    add_centered_line(
+        "Topic: ",
+        "Cross-Dataset Prediction of TCR Antigen Specificity and Lecture 07 Clinical Benchmarks",
+        space_after=16,
+    )
+    add_centered_line("Due: ", "Tuesday 15 December 2026", space_after=18)
+    add_centered_line("Student 1: ", "HOI KAI CHENG", space_after=12)
+    add_centered_line("Student No.: ", "UC325381", space_after=18)
+    add_centered_line("Student 2: ", "[Partner Full Name]", space_after=12)
+    add_centered_line("Student No.: ", "[Partner Student No.]", space_after=12)
+
+    doc.add_page_break()
 
 
 def pct(x: float) -> str:
@@ -119,26 +212,17 @@ def main() -> None:
     top_feats = R["feature_importance_top30"]
 
     doc = Document()
+    for section in doc.sections:
+        section.top_margin = Inches(1.0)
+        section.bottom_margin = Inches(1.0)
+        section.left_margin = Inches(1.0)
+        section.right_margin = Inches(1.0)
     style = doc.styles["Normal"]
-    style.font.name = "Calibri"
-    style.font.size = Pt(11)
+    style.font.name = "Times New Roman"
+    style.font.size = Pt(12)
 
-    # Title block
-    title = doc.add_paragraph()
-    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = title.add_run(
-        "CISC3017 Bioinformatics — Final Project Report\n"
-        "Category 1 (Machine Learning): Cross-Dataset Prediction of TCR Antigen Specificity"
-    )
-    run.bold = True
-    run.font.size = Pt(15.5)
-
-    sub = doc.add_paragraph()
-    sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    sub.add_run(
-        "University of Macau · Group of 2 Students · Due 15 December 2026\n"
-        "Fully Reproducible Three-Stage Pipeline (Fixed Random Seed = 42)"
-    ).italic = True
+    # Standalone cover page following the CISC3017 HW03 PDF format
+    add_cover_page(doc)
 
     # Executive Summary
     add_heading(doc, "Abstract", 1)
@@ -591,13 +675,13 @@ def main() -> None:
         ["Group Member", "Primary Responsibilities"],
         [
             [
-                "Member 1 (Student Name / ID)",
+                "HOI KAI CHENG (UC325381)",
                 "Dataset audit & anti-leakage deduplication (fixing NaN key propagation), Step 1 baseline reproduction "
                 "(cleaning, baseline encoding, stratified splitting, LR/RF baselines), Step 2 cross-dataset transfer "
-                "& distribution shift quantification, and reproducibility packaging.",
+                "& distribution shift quantification, Lecture 07 benchmark integration, and GitHub reproducibility packaging.",
             ],
             [
-                "Member 2 (Student Name / ID)",
+                "Member 2 ([Partner Full Name] / [Student No.])",
                 "Step 3 bioinformatics feature engineering (CDR3 physicochemical/core loop descriptors, V/J family & "
                 "MHC interaction features, multi-scale k-mer TF-IDF), validation-only LightGBM/LogReg/MLP/Ensemble "
                 "tuning, ablation & novel-CDR3 sensitivity validation, 300-DPI visualization, and discussion/report writing.",
