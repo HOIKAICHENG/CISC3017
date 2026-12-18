@@ -3,6 +3,9 @@ extract/
 tutorial/
 Video/
 
+# Local legacy Category 2 biostatistics folder (excluded from Category 1 ML GitHub repo)
+category2_biostatistics/
+
 # Python caches & virtual environments
 __pycache__/
 *.py[cod]

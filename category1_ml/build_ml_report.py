@@ -170,7 +170,8 @@ def add_cover_page(doc: Document) -> None:
     add_centered_line("Student 1: ", "HOI KAI CHENG", space_after=12)
     add_centered_line("Student No.: ", "UC325381", space_after=18)
     add_centered_line("Student 2: ", "[Partner Full Name]", space_after=12)
-    add_centered_line("Student No.: ", "[Partner Student No.]", space_after=12)
+    add_centered_line("Student No.: ", "[Partner Student No.]", space_after=18)
+    add_centered_line("Code Repository: ", "https://github.com/HOIKAICHENG/CISC3017", space_after=12)
 
     doc.add_page_break()
 
@@ -660,8 +661,10 @@ def main() -> None:
     add_heading(doc, "6. Reproducibility", 1)
     add_para(
         doc,
+        f"All runnable source code, pinned dependencies (requirements.txt), summary tables, and 300-DPI figures are "
+        f"archived in our GitHub repository: https://github.com/HOIKAICHENG/CISC3017. "
         f"All random seeds are globally fixed to SEED = {R['seed']} (PYTHONHASHSEED, Python random, NumPy, PyTorch, "
-        f"scikit-learn, and LightGBM deterministic mode). Exact package dependencies are listed in requirements.txt. "
+        f"scikit-learn, and LightGBM deterministic mode). "
         f"Running `python category1_ml/ml_pipeline.py` regenerates category1_ml/ml_results.json, all CSV tables in "
         f"category1_ml/tables/, and Figures 1–4 in category1_ml/figures/; running `python category1_ml/lecture07_pipeline.py` "
         f"regenerates category1_ml/lecture07_results.json and Figures 5–6; running `python category1_ml/build_ml_report.py` "
